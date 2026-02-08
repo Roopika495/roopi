@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Chinnu ❤️</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2b0040, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: #f7eaff;
+}
+
+/* COMMON PAGE STYLE */
+.page {
+    display: none;
+    width: 390px;
+    padding: 30px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #000, #2c1053);
+    text-align: center;
+    box-shadow: 0 0 45px rgba(255,215,0,0.35);
+}
+
+/* ACTIVE PAGE */
+.active {
+    display: block;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 25px;
+    padding: 14px 36px;
+    border-radius: 40px;
+    border: none;
+    font-size: 16px;
+    background: linear-gradient(to right, gold, hotpink);
+    cursor: pointer;
+}
+
+/* FRONT PAGE */
+#page1 h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    color: gold;
+}
+
+#page1 p {
+    opacity: 0.8;
+}
+
+/* GLOWING NAME */
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #ffd700;
+    text-shadow:
+        0 0 10px hotpink,
+        0 0 30px gold;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px hotpink; }
+    to { text-shadow: 0 0 35px gold; }
+}
+
+/* SLIDESHOW */
+.slideshow {
+    width: 100%;
+    height: 240px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease;
+}
+
+/* LETTER */
+#letter {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    line-height: 2;
+    min-height: 200px;
+}
+
+/* YES / NO */
+.buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+#yes {
+    background: linear-gradient(to right, gold, hotpink);
+    font-weight: bold;
+}
+
+#no {
+    background: #444;
+    color: white;
+    position: relative;
+}
+
+/* FINAL */
+#final {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: gold;
+    margin-top: 25px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 : FRONT -->
+<div class="page active" id="page1">
+    <h1>For My Heart 💕</h1>
+    <p>A little surprise, made only for you</p>
+    <button class="btn" onclick="nextPage(2)">Open 💌</button>
+</div>
+
+<!-- PAGE 2 : PHOTOS -->
+<div class="page" id="page2">
+    <div class="name">Chinnu 💕</div>
+    <div class="slideshow">
+        <img id="slide" src="images/him1.jpg">
+    </div>
+    <button class="btn" onclick="nextPage(3)">Read My Heart 💖</button>
+</div>
+
+<!-- PAGE 3 : LETTER -->
+<div class="page" id="page3">
+    <div id="letter"></div>
+    <button class="btn" onclick="nextPage(4)">One Last Thing 💍</button>
+</div>
+
+<!-- PAGE 4 : PROPOSAL -->
+<div class="page" id="page4">
+    <h2>Will you be mine?</h2>
+
+    <div class="buttons">
+        <button id="yes" class="btn" onclick="yes()">I’m YES 💍</button>
+        <button id="no" class="btn" onmouseover="run()">I’m NO 😏</button>
+    </div>
+
+    <div id="final">
+        I love you, Chinnu ❤️  
+        <br>Today. Tomorrow. Always.
+    </div>
+</div>
+
+<script>
+/* PAGE CONTROL */
+function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+}
+
+/* SLIDESHOW */
+const photos = [
+  "images/image1.png",
+  "images/image2.png",
+  "images/image3.png",
+  "images/image5.png"
+];
+let p = 0;
+
+setInterval(() => {
+    const img = document.getElementById("slide");
+    if (!img) return;
+    p = (p + 1) % photos.length;
+    img.style.opacity = 0;
+    setTimeout(() => {
+        img.src = photos[p];
+        img.style.opacity = 1;
+    }, 600);
+}, 3000);
+
+/* LETTER (UNCHANGED TEXT) */
+const letter =
+"Chinnu,\n\nThis page is simple — just like my feelings for you.\nWhen I look at you, I feel calm, safe, and strangely complete.\nThere’s something about you that my heart recognized quietly.\n\nSo on this Propose Day, I’m not asking loudly…\nI’m just choosing you.\nEvery day.";
+
+let i = 0;
+function type() {
+    if (i < letter.length) {
+        document.getElementById("letter").innerHTML +=
+            letter.charAt(i) === "\n" ? "<br>" : letter.charAt(i);
+        i++;
+        setTimeout(type, 45);
+    }
+}
+type();
+
+/* FUNNY NO */
+function run() {
+    const n = document.getElementById("no");
+    n.style.transform =
+        `translate(${Math.random()*160-80}px, ${Math.random()*160-80}px)`;
+}
+
+/* YES */
+function yes() {
+    document.getElementById("final").style.display = "block";
+}
+</script>
+
+</body>
+</html>
